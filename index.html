@@ -1,114 +1,873 @@
 <!DOCTYPE html>
 <html lang="id" class="scroll-smooth">
 <head>
+  <!-- Konfigurasi viewport & karakter agar tampil optimal di HP maupun desktop -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ovelina Supit — Profil Pribadi</title>
+  <title>Profil Pribadi — Ovelina Supit</title>
+
+  <!-- Memuat Tailwind CSS via CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Memuat font Inter & Playfair Display untuk nuansa modern dan elegan -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap"
+    rel="stylesheet"
+  />
+
   <script>
+    // Konfigurasi tema warna hangat & segar ala suasana asri Tomohon
     tailwind.config = {
       theme: {
         extend: {
-          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
-          colors: {
-            sage: { 50:'#f4f7f5',100:'#e6ede8',200:'#cddbd2',300:'#a9c1b3',400:'#7da08d',500:'#5b826e',600:'#466757',700:'#395347',800:'#30443b',900:'#293932' },
-            sand: { 50:'#faf9f6',100:'#f3f0e8',200:'#e5dfd1' }
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
           },
-          boxShadow: { 'soft':'0 10px 30px -10px rgba(41,57,50,0.08)', 'card':'0 4px 20px -4px rgba(41,57,50,0.06)' }
-        }
-      }
+          colors: {
+            tomohon: {
+              cream: '#FAF8F3',
+              sand: '#F2EDE2',
+              forest: '#234234',
+              leaf: '#3A6B52',
+              sage: '#6C9A82',
+              moss: '#E6EFEA',
+              terracotta: '#C67D53',
+              amber: '#E8A87C',
+              ink: '#1C2822',
+              muted: '#5A6B62',
+            },
+          },
+          boxShadow: {
+            soft: '0 14px 36px -10px rgba(35, 66, 52, 0.12)',
+            card: '0 8px 24px -6px rgba(28, 40, 34, 0.08)',
+          },
+        },
+      },
     };
   </script>
+
   <style>
-    body { font-family:'Inter',system-ui,sans-serif; background-color:#faf9f6; color:#1f2924; }
-    .highland-pattern { background-image: radial-gradient(rgba(70,103,87,0.09) 1.25px, transparent 1.25px); background-size:24px 24px; }
+    /* Animasi masuk yang lembut untuk elemen halaman */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-fade-up {
+      animation: fadeUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .delay-100 {
+      animation-delay: 0.1s;
+    }
+
+    .delay-200 {
+      animation-delay: 0.2s;
+    }
+
+    /* Pola daun/botani halus sebagai latar aksen dekoratif */
+    .botanical-bg {
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(108, 154, 130, 0.14) 0%, transparent 42%),
+        radial-gradient(circle at 88% 12%, rgba(198, 125, 83, 0.11) 0%, transparent 38%),
+        radial-gradient(circle at 80% 85%, rgba(58, 107, 82, 0.1) 0%, transparent 45%);
+    }
   </style>
 </head>
-<body class="min-h-screen flex flex-col bg-sand-50 text-stone-800 antialiased">
+<body class="bg-tomohon-cream text-tomohon-ink font-sans antialiased botanical-bg selection:bg-tomohon-moss selection:text-tomohon-forest">
 
-  <header class="sticky top-0 z-30 bg-sand-50/90 backdrop-blur-md border-b border-sage-200/70">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-      <a href="#top" class="flex items-center gap-2.5 text-sage-800 font-semibold tracking-tight">
-        <span class="w-2.5 h-2.5 rounded-full bg-emerald-600 inline-block"></span>
-        <span>Ovelina Supit</span>
+  <!-- Navigasi Atas Responsif -->
+  <header class="sticky top-0 z-40 bg-tomohon-cream/90 backdrop-blur-md border-b border-tomohon-leaf/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        <!-- Logo / Inisial Brand -->
+        <a href="#beranda" class="flex items-center gap-3 group rounded-xl focus:outline-none">
+          <div class="w-10 h-10 rounded-full bg-tomohon-forest text-tomohon-cream flex items-center justify-center font-serif font-semibold text-lg shadow-sm group-hover:bg-tomohon-leaf transition-colors">
+            OS
+          </div>
+          <div>
+            <span class="block font-serif font-semibold text-base sm:text-lg text-tomohon-forest leading-tight">
+              Ovelina Supit
+            </span>
+            <span class="block text-[11px] uppercase tracking-widest text-tomohon-muted">
+              Tomohon Utara
+            </span>
+          </div>
+        </a>
+
+        <!-- Menu Navigasi Desktop -->
+        <nav class="hidden md:flex items-center gap-2 text-sm font-medium text-tomohon-muted" aria-label="Navigasi Utama">
+          <a href="#beranda" class="px-4 py-2 rounded-full hover:bg-tomohon-moss hover:text-tomohon-forest transition-colors">
+            Beranda
+          </a>
+          <a href="#biodata" class="px-4 py-2 rounded-full hover:bg-tomohon-moss hover:text-tomohon-forest transition-colors">
+            Biodata
+          </a>
+          <a href="#tentang" class="px-4 py-2 rounded-full hover:bg-tomohon-moss hover:text-tomohon-forest transition-colors">
+            Tentang & Minat
+          </a>
+          <a href="#kontak" class="ml-2 px-5 py-2.5 rounded-full bg-tomohon-forest text-tomohon-cream hover:bg-tomohon-leaf transition-colors shadow-sm">
+            Kirim Pesan
+          </a>
+        </nav>
+
+        <!-- Tombol Menu Mobile -->
+        <button
+          id="mobileMenuBtn"
+          type="button"
+          aria-expanded="false"
+          aria-controls="mobileMenu"
+          aria-label="Buka atau tutup menu navigasi"
+          class="md:hidden p-3 rounded-xl text-tomohon-forest hover:bg-tomohon-moss transition-colors"
+        >
+          <svg id="menuIconOpen" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+          <svg id="menuIconClose" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Dropdown Menu Mobile -->
+    <div id="mobileMenu" class="hidden md:hidden bg-tomohon-cream border-t border-tomohon-leaf/10 px-4 py-4 space-y-2">
+      <a href="#beranda" class="mobile-link block px-4 py-3 rounded-xl text-sm font-medium text-tomohon-ink hover:bg-tomohon-moss hover:text-tomohon-forest transition-colors">
+        Beranda
       </a>
-      <nav class="flex items-center gap-1 sm:gap-2 text-sm font-medium text-stone-600">
-        <a href="#tentang" class="px-3 py-2 rounded-xl hover:bg-sage-100 hover:text-sage-900">Biodata</a>
-        <a href="#sorotan" class="px-3 py-2 rounded-xl hover:bg-sage-100 hover:text-sage-900">Sorotan</a>
-        <a href="#kontak" class="px-3 py-2 rounded-xl bg-sage-700 text-white hover:bg-sage-800">Kontak</a>
-      </nav>
+      <a href="#biodata" class="mobile-link block px-4 py-3 rounded-xl text-sm font-medium text-tomohon-ink hover:bg-tomohon-moss hover:text-tomohon-forest transition-colors">
+        Biodata Lengkap
+      </a>
+      <a href="#tentang" class="mobile-link block px-4 py-3 rounded-xl text-sm font-medium text-tomohon-ink hover:bg-tomohon-moss hover:text-tomohon-forest transition-colors">
+        Tentang Saya & Minat
+      </a>
+      <a href="#kontak" class="mobile-link block px-4 py-3 rounded-xl text-sm font-medium bg-tomohon-forest text-tomohon-cream text-center hover:bg-tomohon-leaf transition-colors">
+        Kontak & Pesan Singkat
+      </a>
     </div>
   </header>
 
-  <main id="top" class="flex-1">
-    <!-- HERO -->
-    <section class="relative overflow-hidden highland-pattern border-b border-sage-200/60">
-      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 relative">
-        <div class="bg-white/90 rounded-3xl border border-sage-200/80 shadow-soft p-6 sm:p-10">
-          <div class="flex flex-col md:flex-row items-center gap-8">
-            <!-- FOTO - GANTI LINK DI BAWAH INI -->
-            <div class="flex flex-col items-center shrink-0">
-              <img src="<img src="IMG-20261130-WA0011.jpg" alt="Foto Ovelina Supit" class="w-44 h-44 object-cover rounded-full border-4 border-white shadow-lg mx-auto" />
-              <span class="mt-4 px-3 py-1 text-xs font-semibold bg-emerald-100 text-emerald-800 rounded-full">Mahasiswa • Tomohon</span>
-            </div>
-            <div class="text-center md:text-left">
-              <p class="text-sm font-semibold text-sage-600 tracking-widest">HALO, SAYA</p>
-              <h1 class="text-4xl sm:text-5xl font-bold text-sage-900 mt-2">Ovelina Supit</h1>
-              <p class="text-stone-600 mt-3 leading-relaxed">Mahasiswa yang suka belajar hal baru, suka bertemu orang baru, dan suka membuat sesuatu yang bermanfaat. Website ini adalah tempat saya memperkenalkan diri.</p>
-              <div class="flex flex-wrap justify-center md:justify-start gap-2 mt-5">
-                <span class="px-3 py-1.5 bg-sage-100 rounded-full text-sm">🌿 Tomohon, Sulawesi Utara</span>
-                <span class="px-3 py-1.5 bg-sage-100 rounded-full text-sm">✨ Suka Belajar</span>
-                <span class="px-3 py-1.5 bg-sage-100 rounded-full text-sm">💻 Suka Teknologi</span>
+  <main>
+    <!-- Bagian 1: Hero Section dengan Foto Profil di Depan -->
+                  <!-- Elemen foto utama langsung dari berkas 32024_2.jpg -->
+                  <img
+                    id="profilePhoto"
+                    src="32024_2.jpg"
+                    alt="Foto Ovelina Supit"
+                    class="w-full h-full object-cover object-top block"
+                  />
+
+                  <!-- Pemberitahuan singkat bila 32024_2.jpg belum terbaca otomatis di preview -->
+                  <div
+                    id="photoFallbackNotice"
+                    class="hidden absolute inset-x-3 bottom-3 rounded-2xl bg-tomohon-forest/95 backdrop-blur-sm text-tomohon-cream p-3.5 text-xs leading-relaxed shadow-md space-y-2.5"
+                  >
+                    <p>
+                      Berkas <span class="font-semibold text-tomohon-amber">32024_2.jpg</span> belum dimuat otomatis di preview ini. Pilih file foto dari perangkat Anda untuk menampilkannya langsung.
+                    </p>
+                    <label
+                      for="photoUploadInput"
+                      class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-tomohon-amber text-tomohon-ink font-semibold hover:bg-white transition-colors cursor-pointer"
+                    >
+                      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+                      </svg>
+                      <span>Ganti / Pilih Foto</span>
+                    </label>
+                  </div>
+                </div>
+
+                <!-- Informasi berkas & tombol ganti / pilih foto dari perangkat -->
+                <div class="mt-3.5 px-1 flex flex-wrap items-center justify-between gap-2 text-xs text-tomohon-muted">
+                  <div class="flex items-center gap-2 min-w-0">
+                    <span id="photoStatusDot" class="inline-block w-2 h-2 rounded-full bg-tomohon-leaf shrink-0"></span>
+                    <span id="photoFileLabel" class="truncate font-medium text-tomohon-forest">
+                      32024_2.jpg
+                    </span>
+                  </div>
+
+                  <label
+                    for="photoUploadInput"
+                    class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-tomohon-moss text-tomohon-forest font-semibold hover:bg-tomohon-leaf hover:text-white transition-colors cursor-pointer"
+                  >
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+                    </svg>
+                    <span>Ganti / Pilih Foto</span>
+                  </label>
+                  <input
+                    id="photoUploadInput"
+                    type="file"
+                    accept="image/*"
+                    class="hidden"
+                    aria-label="Ganti atau Pilih Foto dari Perangkat"
+                  />
+                </div>
               </div>
-              <div class="flex gap-3 justify-center md:justify-start mt-6">
-                <a href="#tentang" class="px-5 py-2.5 bg-sage-700 text-white rounded-xl text-sm font-semibold">Lihat Biodata</a>
-                <a href="#kontak" class="px-5 py-2.5 bg-white border border-sage-200 rounded-xl text-sm font-semibold">Hubungi Saya</a>
+
+              <!-- Badge kecil lokasi asri di sudut bingkai -->
+              <div class="mt-4 sm:mt-0 sm:absolute sm:-bottom-4 sm:-right-4 bg-tomohon-forest text-tomohon-cream px-4 py-2.5 rounded-2xl shadow-card flex items-center gap-2.5 text-xs sm:text-sm">
+                <svg class="w-4 h-4 text-tomohon-amber shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+                <span>Kakaskasen 2, Tomohon Utara</span>
               </div>
             </div>
           </div>
+
+          <!-- Kolom Sapaan, Nama Lengkap & Ringkasan Singkat -->
+          <div class="lg:col-span-7 space-y-6 animate-fade-up delay-100 text-center lg:text-left">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-tomohon-moss text-tomohon-forest text-xs sm:text-sm font-medium">
+              <span>Selamat Datang di Halaman Profil</span>
+            </div>
+
+            <div class="space-y-3">
+              <p class="text-tomohon-terracotta font-medium text-base sm:text-lg">
+                Halo, salam hangat dari Tomohon!
+              </p>
+              <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-tomohon-forest tracking-tight leading-[1.12]">
+                Ovelina Supit
+              </h1>
+              <p class="text-sm sm:text-base text-tomohon-muted font-medium">
+                Lahir 15 Oktober 2007 • <span id="heroAgeBadge" class="text-tomohon-forest font-semibold">Menghitung usia...</span>
+              </p>
+            </div>
+
+            <p class="text-base sm:text-lg text-tomohon-ink/85 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+              Saya adalah pribadi yang hangat, terbuka untuk belajar hal baru, dan menghargai kebersamaan serta keindahan lingkungan sekitar di kawasan sejuk Kakaskasen 2, Kecamatan Tomohon Utara. Halaman ini merangkum profil singkat, biodata, minat, serta ruang untuk saling menyapa.
+            </p>
+
+            <!-- Ringkasan Kartu Cepat -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 pt-1 text-left">
+              <div class="bg-white/90 rounded-2xl p-4 border border-tomohon-leaf/10 shadow-card">
+                <span class="block text-xs uppercase tracking-wider text-tomohon-muted">Tanggal Lahir</span>
+                <span class="mt-1 block font-semibold text-tomohon-forest text-sm sm:text-base">15 Oktober 2007</span>
+              </div>
+              <div class="bg-white/90 rounded-2xl p-4 border border-tomohon-leaf/10 shadow-card">
+                <span class="block text-xs uppercase tracking-wider text-tomohon-muted">Usia Saat Ini</span>
+                <span id="heroAgeCard" class="mt-1 block font-semibold text-tomohon-forest text-sm sm:text-base">—</span>
+              </div>
+              <div class="bg-white/90 rounded-2xl p-4 border border-tomohon-leaf/10 shadow-card">
+                <span class="block text-xs uppercase tracking-wider text-tomohon-muted">Domisili</span>
+                <span class="mt-1 block font-semibold text-tomohon-forest text-sm sm:text-base">Tomohon Utara</span>
+              </div>
+            </div>
+
+            <!-- Tombol Aksi -->
+            <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3.5 pt-2">
+              <a
+                href="#biodata"
+                class="px-6 py-3.5 rounded-full bg-tomohon-forest text-tomohon-cream font-medium text-sm sm:text-base hover:bg-tomohon-leaf transition-all shadow-soft"
+              >
+                Lihat Biodata Lengkap
+              </a>
+              <a
+                href="#kontak"
+                class="px-6 py-3.5 rounded-full bg-white text-tomohon-forest border border-tomohon-leaf/20 font-medium text-sm sm:text-base hover:bg-tomohon-sand transition-colors"
+              >
+                Kirim Pesan Singkat
+              </a>
+            </div>
+          </div>
+
         </div>
       </div>
     </section>
 
-    <!-- BIODATA -->
-    <section id="tentang" class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-      <h2 class="text-2xl font-bold text-sage-900">Biodata Saya</h2>
-      <p class="text-stone-500 mt-1 text-sm">Kenalan yuk, ini data singkat tentang saya.</p>
-      <div class="grid sm:grid-cols-2 gap-4 mt-6">
-        <div class="bg-white p-5 rounded-2xl border shadow-card"><p class="text-xs text-stone-400 font-semibold">NAMA LENGKAP</p><p class="font-semibold mt-1">Ovelina Supit</p></div>
-        <div class="bg-white p-5 rounded-2xl border shadow-card"><p class="text-xs text-stone-400 font-semibold">NIM</p><p class="font-semibold mt-1">Tulis NIM kamu di sini</p></div>
-        <div class="bg-white p-5 rounded-2xl border shadow-card"><p class="text-xs text-stone-400 font-semibold">ASAL</p><p class="font-semibold mt-1">Tomohon, Sulawesi Utara</p></div>
-        <div class="bg-white p-5 rounded-2xl border shadow-card"><p class="text-xs text-stone-400 font-semibold">HOBI</p><p class="font-semibold mt-1">Mendengarkan musik, jalan-jalan, dan belajar hal baru</p></div>
-      </div>
-      <div class="bg-white p-6 rounded-2xl border mt-4">
-        <h3 class="font-bold">Tentang Saya</h3>
-        <p class="text-stone-600 mt-2 leading-relaxed text-sm sm:text-base">Halo! Saya Ovelina Supit. Saya anak yang senang belajar dan senang membantu teman. Saya percaya kalau kita mau berusaha dan tidak mudah menyerah, kita pasti bisa mencapai cita-cita kita. Terima kasih sudah mampir ke website saya!</p>
+    <!-- Bagian 2: Biodata Lengkap -->
+    <section id="biodata" class="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-tomohon-sand/70 border-y border-tomohon-leaf/10">
+      <div class="max-w-5xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="text-xs font-semibold uppercase tracking-widest text-tomohon-terracotta">
+            Informasi Pribadi
+          </span>
+          <h2 class="mt-2 font-serif text-3xl sm:text-4xl font-bold text-tomohon-forest">
+            Biodata Lengkap
+          </h2>
+          <p class="mt-3 text-sm sm:text-base text-tomohon-muted">
+            Detail identitas dasar yang disusun rapi dengan perhitungan usia otomatis berdasarkan tanggal lahir.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-3xl p-6 sm:p-10 shadow-soft border border-tomohon-leaf/10">
+          <dl class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+            <!-- Nama Lengkap -->
+            <div class="p-5 rounded-2xl bg-tomohon-cream/80 border border-tomohon-leaf/10">
+              <dt class="text-xs font-semibold uppercase tracking-wider text-tomohon-muted flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-tomohon-leaf"></span>
+                Nama Lengkap
+              </dt>
+              <dd class="mt-2 text-lg sm:text-xl font-semibold text-tomohon-forest">
+                Ovelina Supit
+              </dd>
+            </div>
+
+            <!-- Tanggal Lahir -->
+            <div class="p-5 rounded-2xl bg-tomohon-cream/80 border border-tomohon-leaf/10">
+              <dt class="text-xs font-semibold uppercase tracking-wider text-tomohon-muted flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-tomohon-terracotta"></span>
+                Tanggal Lahir
+              </dt>
+              <dd class="mt-2 text-lg sm:text-xl font-semibold text-tomohon-forest">
+                15 Oktober 2007
+              </dd>
+            </div>
+
+            <!-- Usia Otomatis -->
+            <div class="p-5 rounded-2xl bg-tomohon-cream/80 border border-tomohon-leaf/10">
+              <dt class="text-xs font-semibold uppercase tracking-wider text-tomohon-muted flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-tomohon-sage"></span>
+                Usia (Otomatis)
+              </dt>
+              <dd class="mt-2">
+                <span id="calculatedAgeMain" class="text-lg sm:text-xl font-semibold text-tomohon-forest">
+                  —
+                </span>
+                <span id="birthdayNote" class="block mt-1 text-xs text-tomohon-muted">
+                  Dihitung otomatis dari 15 Oktober 2007
+                </span>
+              </dd>
+            </div>
+
+            <!-- Alamat Lengkap -->
+            <div class="p-5 rounded-2xl bg-tomohon-cream/80 border border-tomohon-leaf/10">
+              <dt class="text-xs font-semibold uppercase tracking-wider text-tomohon-muted flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-tomohon-leaf"></span>
+                Alamat Domisili
+              </dt>
+              <dd class="mt-2 text-base sm:text-lg font-semibold text-tomohon-forest leading-snug">
+                Kakaskasen 2 lingk 5, kec. Tomohon Utara
+              </dd>
+            </div>
+          </dl>
+        </div>
       </div>
     </section>
 
-    <!-- SOROTAN -->
-    <section id="sorotan" class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
-      <h2 class="text-2xl font-bold text-sage-900">Sorotan</h2>
-      <div class="grid sm:grid-cols-3 gap-4 mt-6">
-        <div class="bg-white p-5 rounded-2xl border"><p class="text-2xl">📚</p><h3 class="font-bold mt-2">Suka Belajar</h3><p class="text-sm text-stone-500 mt-1">Selalu penasaran dan mau mencoba hal baru.</p></div>
-        <div class="bg-white p-5 rounded-2xl border"><p class="text-2xl">🤝</p><h3 class="font-bold mt-2">Suka Berteman</h3><p class="text-sm text-stone-500 mt-1">Senang bekerja sama dan membantu teman.</p></div>
-        <div class="bg-white p-5 rounded-2xl border"><p class="text-2xl">🌱</p><h3 class="font-bold mt-2">Mau Bertumbuh</h3><p class="text-sm text-stone-500 mt-1">Mau jadi pribadi yang lebih baik setiap hari.</p></div>
+    <!-- Bagian 3: Tentang Saya / Minat & Aktivitas -->
+    <section id="tentang" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-6xl mx-auto">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-widest text-tomohon-terracotta">
+              Kisah & Ketertarikan
+            </span>
+            <h2 class="mt-2 font-serif text-3xl sm:text-4xl font-bold text-tomohon-forest">
+              Tentang Saya, Minat & Aktivitas
+            </h2>
+          </div>
+          <p class="text-sm text-tomohon-muted max-w-md">
+            Ringkasan keseharian dan ketertarikan yang dapat Anda sesuaikan kapan saja sesuai kebutuhan profil.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Kartu 1: Tentang Diri -->
+          <article class="bg-white rounded-3xl p-6 sm:p-7 shadow-card border border-tomohon-leaf/10 flex flex-col justify-between hover:-translate-y-1 transition-transform duration-300">
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-tomohon-moss text-tomohon-forest flex items-center justify-center mb-5">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+                </svg>
+              </div>
+              <h3 class="font-serif text-xl font-semibold text-tomohon-forest mb-3">
+                Tentang Saya
+              </h3>
+              <p class="text-sm sm:text-base text-tomohon-ink/80 leading-relaxed">
+                Tumbuh di lingkungan yang sejuk dan asri membuat saya terbiasa menghargai ketenangan, sopan santun, serta semangat bertumbuh secara konsisten dalam keseharian.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-tomohon-sand text-xs font-medium text-tomohon-leaf">
+              Nilai utama: Ramah, tekun & adaptif
+            </div>
+          </article>
+
+          <!-- Kartu 2: Minat & Hobi -->
+          <article class="bg-white rounded-3xl p-6 sm:p-7 shadow-card border border-tomohon-leaf/10 flex flex-col justify-between hover:-translate-y-1 transition-transform duration-300">
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-tomohon-amber/20 text-tomohon-terracotta flex items-center justify-center mb-5">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                </svg>
+              </div>
+              <h3 class="font-serif text-xl font-semibold text-tomohon-forest mb-3">
+                Minat & Hobi
+              </h3>
+              <p class="text-sm sm:text-base text-tomohon-ink/80 leading-relaxed">
+                Menikmati momen santai bersama keluarga, mendengarkan musik, mengabadikan potret sederhana, serta mengeksplorasi ide kreatif dan pengetahuan baru.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-tomohon-sand flex flex-wrap gap-2">
+              <span class="px-3 py-1 rounded-full bg-tomohon-cream text-xs font-medium text-tomohon-forest">Fotografi</span>
+              <span class="px-3 py-1 rounded-full bg-tomohon-cream text-xs font-medium text-tomohon-forest">Musik</span>
+              <span class="px-3 py-1 rounded-full bg-tomohon-cream text-xs font-medium text-tomohon-forest">Belajar Hal Baru</span>
+            </div>
+          </article>
+
+          <!-- Kartu 3: Aktivitas & Harapan -->
+          <article class="bg-white rounded-3xl p-6 sm:p-7 shadow-card border border-tomohon-leaf/10 flex flex-col justify-between hover:-translate-y-1 transition-transform duration-300">
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-tomohon-moss text-tomohon-forest flex items-center justify-center mb-5">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                </svg>
+              </div>
+              <h3 class="font-serif text-xl font-semibold text-tomohon-forest mb-3">
+                Aktivitas & Harapan
+              </h3>
+              <p class="text-sm sm:text-base text-tomohon-ink/80 leading-relaxed">
+                Aktif mengembangkan keterampilan diri, menjaga hubungan baik dengan lingkungan sekitar, dan melangkah penuh optimisme menuju rencana masa depan.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-tomohon-sand text-xs font-medium text-tomohon-terracotta">
+              Terbuka untuk silaturahmi & kolaborasi positif
+            </div>
+          </article>
+        </div>
       </div>
     </section>
 
-    <!-- KONTAK -->
-    <section id="kontak" class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
-      <div class="bg-sage-800 text-white rounded-3xl p-8 text-center">
-        <h2 class="text-2xl font-bold">Yuk Kenalan!</h2>
-        <p class="text-sage-200 mt-2 text-sm">Jangan ragu untuk menyapa saya.</p>
-        <p class="mt-4 font-semibold">Ovelina Supit • Tomohon</p>
+    <!-- Bagian 4: Kontak / Pesan Singkat -->
+    <section id="kontak" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-tomohon-sand/70 border-t border-tomohon-leaf/10">
+      <div class="max-w-5xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+
+          <!-- Informasi Singkat Lokasi & Kontak -->
+          <div class="lg:col-span-5 space-y-6">
+            <div>
+              <span class="text-xs font-semibold uppercase tracking-widest text-tomohon-terracotta">
+                Mari Terhubung
+              </span>
+              <h2 class="mt-2 font-serif text-3xl sm:text-4xl font-bold text-tomohon-forest">
+                Pesan Singkat
+              </h2>
+              <p class="mt-3 text-sm sm:text-base text-tomohon-muted leading-relaxed">
+                Silakan tinggalkan sapaan, ucapan, atau pesan singkat untuk Ovelina Supit melalui formulir di samping.
+              </p>
+            </div>
+
+            <div class="bg-white rounded-2xl p-5 border border-tomohon-leaf/10 shadow-card space-y-4">
+              <div class="flex items-start gap-3.5">
+                <div class="w-10 h-10 rounded-xl bg-tomohon-moss text-tomohon-forest flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                  </svg>
+                </div>
+                <div>
+                  <p class="text-xs font-semibold uppercase tracking-wider text-tomohon-muted">Alamat</p>
+                  <p class="mt-0.5 text-sm font-medium text-tomohon-forest">
+                    Kakaskasen 2 lingk 5, kec. Tomohon Utara
+                  </p>
+                </div>
+              </div>
+
+              <div class="pt-3 border-t border-tomohon-sand flex items-center justify-between gap-2">
+                <span class="text-xs text-tomohon-muted">Salin ringkasan profil</span>
+                <button
+                  id="copyProfileBtn"
+                  type="button"
+                  class="px-3.5 py-1.5 rounded-full bg-tomohon-moss text-tomohon-forest text-xs font-semibold hover:bg-tomohon-leaf hover:text-white transition-colors"
+                >
+                  Salin Biodata
+                </button>
+              </div>
+              <p id="copyFeedback" class="hidden text-xs font-medium text-tomohon-leaf"></p>
+            </div>
+          </div>
+
+          <!-- Formulir Pesan Singkat -->
+          <div class="lg:col-span-7">
+            <form id="messageForm" class="bg-white rounded-3xl p-6 sm:p-8 shadow-soft border border-tomohon-leaf/10 space-y-5" novalidate>
+              <div>
+                <label for="senderName" class="block text-sm font-medium text-tomohon-forest mb-1.5">
+                  Nama Pengirim <span class="text-tomohon-terracotta">*</span>
+                </label>
+                <input
+                  id="senderName"
+                  name="senderName"
+                  type="text"
+                  required
+                  placeholder="Masukkan nama Anda"
+                  class="w-full px-4 py-3 rounded-xl bg-tomohon-cream/70 border border-tomohon-leaf/15 text-tomohon-ink placeholder:text-tomohon-muted/70 focus:outline-none focus:ring-2 focus:ring-tomohon-leaf/40 focus:border-tomohon-leaf transition"
+                />
+              </div>
+
+              <div>
+                <label for="senderContact" class="block text-sm font-medium text-tomohon-forest mb-1.5">
+                  Kontak / Hubungan (Opsional)
+                </label>
+                <input
+                  id="senderContact"
+                  name="senderContact"
+                  type="text"
+                  placeholder="Contoh: Teman sekolah, keluarga, atau kontak"
+                  class="w-full px-4 py-3 rounded-xl bg-tomohon-cream/70 border border-tomohon-leaf/15 text-tomohon-ink placeholder:text-tomohon-muted/70 focus:outline-none focus:ring-2 focus:ring-tomohon-leaf/40 focus:border-tomohon-leaf transition"
+                />
+              </div>
+
+              <div>
+                <label for="senderMessage" class="block text-sm font-medium text-tomohon-forest mb-1.5">
+                  Pesan Singkat <span class="text-tomohon-terracotta">*</span>
+                </label>
+                <textarea
+                  id="senderMessage"
+                  name="senderMessage"
+                  rows="4"
+                  required
+                  placeholder="Tuliskan pesan hangat atau sapaan Anda..."
+                  class="w-full px-4 py-3 rounded-xl bg-tomohon-cream/70 border border-tomohon-leaf/15 text-tomohon-ink placeholder:text-tomohon-muted/70 focus:outline-none focus:ring-2 focus:ring-tomohon-leaf/40 focus:border-tomohon-leaf transition resize-y"
+                ></textarea>
+              </div>
+
+              <!-- Kotak Notifikasi Status (tanpa alert bawaan browser) -->
+              <div id="formStatusBox" class="hidden rounded-2xl px-4 py-3 text-sm font-medium" role="status"></div>
+
+              <button
+                type="submit"
+                class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-tomohon-forest text-tomohon-cream font-medium text-sm sm:text-base hover:bg-tomohon-leaf transition-colors shadow-soft"
+              >
+                Kirim Pesan
+              </button>
+            </form>
+
+            <!-- Daftar Pesan yang Baru Dikirim pada Sesi Ini -->
+            <div id="sentMessagesWrapper" class="hidden mt-6 space-y-3">
+              <h3 class="text-xs font-semibold uppercase tracking-wider text-tomohon-muted">
+                Pesan Terkirim (Sesi Ini)
+              </h3>
+              <div id="sentMessagesList" class="space-y-3"></div>
+            </div>
+          </div>
+
+        </div>
       </div>
     </section>
   </main>
 
-  <footer class="border-t py-6 text-center text-xs text-stone-400">© 2026 Ovelina Supit — Website Profil Pribadi</footer>
+  <!-- Footer Sederhana & Rapi -->
+  <footer class="bg-tomohon-forest text-tomohon-cream py-8 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+      <div>
+        <p class="font-serif font-semibold text-base">Ovelina Supit</p>
+        <p class="text-xs text-tomohon-cream/75 mt-0.5">
+          Kakaskasen 2 lingk 5, kec. Tomohon Utara
+        </p>
+      </div>
+      <p class="text-xs text-tomohon-cream/75">
+        &copy; <span id="footerYear">2026</span> Profil Pribadi Ovelina Supit. Dibuat dengan penuh perhatian.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    /**
+     * Menghitung usia otomatis berdasarkan tanggal lahir 15 Oktober 2007
+     * dan memperbarui seluruh badge serta tahun pada footer.
+     */
+    function initProfileDetails() {
+      const birthYear = 2007;
+      const birthMonthIndex = 9; // Oktober (0-indexed: Januari = 0, Oktober = 9)
+      const birthDay = 15;
+
+      const now = new Date();
+      let age = now.getFullYear() - birthYear;
+
+      const hasHadBirthdayThisYear =
+        now.getMonth() > birthMonthIndex ||
+        (now.getMonth() === birthMonthIndex && now.getDate() >= birthDay);
+
+      if (!hasHadBirthdayThisYear) {
+        age -= 1;
+      }
+
+      const safeAge = Math.max(0, age);
+      const formattedAge = `${safeAge} Tahun`;
+
+      const heroAgeBadge = document.getElementById('heroAgeBadge');
+      const heroAgeCard = document.getElementById('heroAgeCard');
+      const calculatedAgeMain = document.getElementById('calculatedAgeMain');
+      const birthdayNote = document.getElementById('birthdayNote');
+      const footerYear = document.getElementById('footerYear');
+
+      if (heroAgeBadge) heroAgeBadge.textContent = `Usia ${formattedAge}`;
+      if (heroAgeCard) heroAgeCard.textContent = formattedAge;
+      if (calculatedAgeMain) calculatedAgeMain.textContent = formattedAge;
+
+      if (birthdayNote) {
+        const bulanNama = [
+          'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+          'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+        ];
+        const todayLabel = `${now.getDate()} ${bulanNama[now.getMonth()]} ${now.getFullYear()}`;
+        birthdayNote.textContent = `Dihitung otomatis dari 15 Oktober 2007 (per ${todayLabel})`;
+      }
+
+      if (footerYear) {
+        footerYear.textContent = String(Math.max(2026, now.getFullYear()));
+      }
+    }
+
+    /**
+     * Mengatur tampilan elemen <img id="profilePhoto" src="32024_2.jpg" alt="Foto Ovelina Supit">
+     * serta penggantian src secara instan lewat kontrol "Ganti / Pilih Foto".
+     */
+    function initProfilePhoto() {
+      const profilePhoto = document.getElementById('profilePhoto');
+      const photoUploadInput = document.getElementById('photoUploadInput');
+      const photoFileLabel = document.getElementById('photoFileLabel');
+      const photoStatusDot = document.getElementById('photoStatusDot');
+      const photoFallbackNotice = document.getElementById('photoFallbackNotice');
+
+      if (!profilePhoto) return;
+
+      function setReadyState(labelText) {
+        if (photoFileLabel && labelText) {
+          photoFileLabel.textContent = labelText;
+        }
+        if (photoStatusDot) {
+          photoStatusDot.classList.remove('bg-tomohon-terracotta');
+          photoStatusDot.classList.add('bg-tomohon-leaf');
+        }
+        if (photoFallbackNotice) {
+          photoFallbackNotice.classList.add('hidden');
+        }
+      }
+
+      function setMissingState() {
+        if (photoStatusDot) {
+          photoStatusDot.classList.remove('bg-tomohon-leaf');
+          photoStatusDot.classList.add('bg-tomohon-terracotta');
+        }
+        if (photoFileLabel) {
+          photoFileLabel.textContent = '32024_2.jpg belum dimuat';
+        }
+        if (photoFallbackNotice) {
+          photoFallbackNotice.classList.remove('hidden');
+        }
+      }
+
+      profilePhoto.addEventListener('load', function () {
+        if (profilePhoto.naturalWidth > 0) {
+          setReadyState(photoFileLabel && !photoFileLabel.textContent.includes('belum') ? photoFileLabel.textContent : '32024_2.jpg');
+        }
+      });
+
+      profilePhoto.addEventListener('error', function () {
+        setMissingState();
+      });
+
+      if (profilePhoto.complete && profilePhoto.naturalWidth === 0) {
+        setMissingState();
+      }
+
+      if (photoUploadInput) {
+        photoUploadInput.addEventListener('change', function handleFileChange(event) {
+          const file = event.target.files && event.target.files[0];
+          if (!file) return;
+
+          if (!file.type.startsWith('image/')) {
+            showFormStatus('Silakan pilih berkas gambar yang valid (JPG, PNG, atau WebP).', 'error');
+            return;
+          }
+
+          const reader = new FileReader();
+          reader.onload = function onFileRead(loadEvent) {
+            if (loadEvent.target && typeof loadEvent.target.result === 'string') {
+              profilePhoto.src = loadEvent.target.result;
+              setReadyState(file.name || '32024_2.jpg');
+            }
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+    }
+
+    /**
+     * Mengatur menu navigasi pada perangkat mobile
+     */
+    function initMobileMenu() {
+      const menuBtn = document.getElementById('mobileMenuBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+      const iconOpen = document.getElementById('menuIconOpen');
+      const iconClose = document.getElementById('menuIconClose');
+      const mobileLinks = document.querySelectorAll('.mobile-link');
+
+      if (!menuBtn || !mobileMenu) return;
+
+      function setMenuState(isOpen) {
+        mobileMenu.classList.toggle('hidden', !isOpen);
+        menuBtn.setAttribute('aria-expanded', String(isOpen));
+        if (iconOpen) iconOpen.classList.toggle('hidden', isOpen);
+        if (iconClose) iconClose.classList.toggle('hidden', !isOpen);
+      }
+
+      menuBtn.addEventListener('click', function () {
+        const currentlyExpanded = menuBtn.getAttribute('aria-expanded') === 'true';
+        setMenuState(!currentlyExpanded);
+      });
+
+      mobileLinks.forEach(function (link) {
+        link.addEventListener('click', function () {
+          setMenuState(false);
+        });
+      });
+    }
+
+    /**
+     * Menampilkan pesan status pada kotak form (tanpa menggunakan alert())
+     */
+    function showFormStatus(message, type) {
+      const statusBox = document.getElementById('formStatusBox');
+      if (!statusBox) return;
+
+      statusBox.textContent = message;
+      statusBox.classList.remove(
+        'hidden',
+        'bg-tomohon-moss',
+        'text-tomohon-forest',
+        'border',
+        'border-tomohon-leaf/25',
+        'bg-red-50',
+        'text-red-700',
+        'border-red-200'
+      );
+
+      if (type === 'error') {
+        statusBox.classList.add('bg-red-50', 'text-red-700', 'border', 'border-red-200');
+      } else {
+        statusBox.classList.add('bg-tomohon-moss', 'text-tomohon-forest', 'border', 'border-tomohon-leaf/25');
+      }
+    }
+
+    /**
+     * Mengatur pengiriman pesan singkat dan menampilkannya secara interaktif
+     */
+    function initMessageForm() {
+      const form = document.getElementById('messageForm');
+      const nameInput = document.getElementById('senderName');
+      const contactInput = document.getElementById('senderContact');
+      const messageInput = document.getElementById('senderMessage');
+      const sentWrapper = document.getElementById('sentMessagesWrapper');
+      const sentList = document.getElementById('sentMessagesList');
+
+      if (!form || !nameInput || !messageInput) return;
+
+      form.addEventListener('submit', function (event) {
+        event.preventDefault();
+
+        const senderName = nameInput.value.trim();
+        const senderContact = contactInput ? contactInput.value.trim() : '';
+        const senderMessage = messageInput.value.trim();
+
+        if (!senderName) {
+          showFormStatus('Mohon isi nama pengirim terlebih dahulu.', 'error');
+          nameInput.focus();
+          return;
+        }
+
+        if (!senderMessage) {
+          showFormStatus('Mohon tuliskan pesan singkat sebelum mengirim.', 'error');
+          messageInput.focus();
+          return;
+        }
+
+        showFormStatus(
+          `Terima kasih, ${senderName}! Pesan singkat Anda telah tercatat pada halaman ini.`,
+          'success'
+        );
+
+        // Tambahkan kartu pesan ke daftar sesi aktif dengan aman
+        if (sentWrapper && sentList) {
+          sentWrapper.classList.remove('hidden');
+
+          const item = document.createElement('div');
+          item.className = 'bg-white rounded-2xl p-4 border border-tomohon-leaf/10 shadow-card';
+
+          const header = document.createElement('div');
+          header.className = 'flex items-center justify-between gap-2 text-xs text-tomohon-muted mb-1.5';
+
+          const authorSpan = document.createElement('span');
+          authorSpan.className = 'font-semibold text-tomohon-forest text-sm';
+          authorSpan.textContent = senderContact ? `${senderName} (${senderContact})` : senderName;
+
+          const timeSpan = document.createElement('span');
+          timeSpan.textContent = 'Baru saja';
+
+          const bodyP = document.createElement('p');
+          bodyP.className = 'text-sm text-tomohon-ink/85 leading-relaxed';
+          bodyP.textContent = senderMessage;
+
+          header.appendChild(authorSpan);
+          header.appendChild(timeSpan);
+          item.appendChild(header);
+          item.appendChild(bodyP);
+          sentList.prepend(item);
+        }
+
+        form.reset();
+      });
+    }
+
+    /**
+     * Menyalin ringkasan biodata ke clipboard dengan fallback execCommand
+     */
+    function initCopyBiodata() {
+      const copyBtn = document.getElementById('copyProfileBtn');
+      const feedback = document.getElementById('copyFeedback');
+
+      if (!copyBtn || !feedback) return;
+
+      copyBtn.addEventListener('click', function () {
+        const ageText = document.getElementById('calculatedAgeMain')?.textContent || '';
+        const summaryText = [
+          'Nama: Ovelina Supit',
+          'Tanggal Lahir: 15 Oktober 2007',
+          `Usia: ${ageText}`,
+          'Alamat: Kakaskasen 2 lingk 5, kec. Tomohon Utara',
+        ].join('\n');
+
+        let copied = false;
+
+        try {
+          const tempTextarea = document.createElement('textarea');
+          tempTextarea.value = summaryText;
+          tempTextarea.setAttribute('readonly', '');
+          tempTextarea.style.position = 'fixed';
+          tempTextarea.style.opacity = '0';
+          document.body.appendChild(tempTextarea);
+          tempTextarea.select();
+          copied = document.execCommand('copy');
+          document.body.removeChild(tempTextarea);
+        } catch (err) {
+          copied = false;
+        }
+
+        feedback.classList.remove('hidden');
+        feedback.textContent = copied
+          ? 'Ringkasan biodata berhasil disalin.'
+          : 'Silakan salin manual teks biodata pada bagian atas.';
+      });
+    }
+
+    // Menjalankan seluruh inisialisasi saat dokumen siap
+    document.addEventListener('DOMContentLoaded', function () {
+      initProfileDetails();
+      initProfilePhoto();
+      initMobileMenu();
+      initMessageForm();
+      initCopyBiodata();
+    });
+  </script>
 </body>
 </html>
