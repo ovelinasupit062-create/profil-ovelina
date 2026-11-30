@@ -14,47 +14,58 @@
         extend: {
           fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
           colors: {
-            sage: { 50: '#f4f7f5', 100: '#e6ede8', 200: '#cddbd2', 300: '#a9c1b3', 400: '#7da08d', 500: '#5b826e', 600: '#466757', 700: '#395347', 800: '#30443b', 900: '#293932' },
-            sand: { 50: '#faf9f6', 100: '#f3f0e8', 200: '#e5dfd1' }
-          }
+            sage: { 50:'#f4f7f5',100:'#e6ede8',200:'#cddbd2',300:'#a9c1b3',400:'#7da08d',500:'#5b826e',600:'#466757',700:'#395347',800:'#30443b',900:'#293932' },
+            sand: { 50:'#faf9f6',100:'#f3f0e8',200:'#e5dfd1' }
+          },
+          boxShadow: { 'soft':'0 10px 30px -10px rgba(41,57,50,0.08)', 'card':'0 4px 20px -4px rgba(41,57,50,0.06)' }
         }
       }
     };
   </script>
   <style>
-    body { font-family: 'Inter', system-ui, sans-serif; background-color: #faf9f6; color: #1f2924; }
-    .highland-pattern { background-image: radial-gradient(rgba(70,103,87,0.09) 1.25px, transparent 1.25px); background-size: 24px 24px; }
+    body { font-family:'Inter',system-ui,sans-serif; background-color:#faf9f6; color:#1f2924; }
+    .highland-pattern { background-image: radial-gradient(rgba(70,103,87,0.09) 1.25px, transparent 1.25px); background-size:24px 24px; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col bg-sand-50 text-stone-800 antialiased">
 
   <header class="sticky top-0 z-30 bg-sand-50/90 backdrop-blur-md border-b border-sage-200/70">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-      <a href="#top" class="flex items-center gap-2.5 text-sage-800 font-semibold"><span class="w-2.5 h-2.5 rounded-full bg-emerald-600 inline-block"></span><span>Ovelina Supit</span></a>
-      <nav class="flex items-center gap-1 text-sm font-medium text-stone-600">
-        <a href="#tentang" class="px-3 py-2 rounded-xl hover:bg-sage-100">Biodata</a>
-        <a href="#sorotan" class="px-3 py-2 rounded-xl hover:bg-sage-100">Sorotan</a>
-        <a href="#kontak" class="px-3 py-2 rounded-xl bg-sage-700 text-white">Kontak</a>
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="#top" class="flex items-center gap-2.5 text-sage-800 font-semibold tracking-tight">
+        <span class="w-2.5 h-2.5 rounded-full bg-emerald-600 inline-block"></span>
+        <span>Ovelina Supit</span>
+      </a>
+      <nav class="flex items-center gap-1 sm:gap-2 text-sm font-medium text-stone-600">
+        <a href="#tentang" class="px-3 py-2 rounded-xl hover:bg-sage-100 hover:text-sage-900">Biodata</a>
+        <a href="#sorotan" class="px-3 py-2 rounded-xl hover:bg-sage-100 hover:text-sage-900">Sorotan</a>
+        <a href="#kontak" class="px-3 py-2 rounded-xl bg-sage-700 text-white hover:bg-sage-800">Kontak</a>
       </nav>
     </div>
   </header>
 
   <main id="top" class="flex-1">
+    <!-- HERO -->
     <section class="relative overflow-hidden highland-pattern border-b border-sage-200/60">
-      <div class="max-w-5xl mx-auto px-4 sm:px-6 py-12 sm:py-16 relative">
-        <div class="bg-white/90 rounded-3xl border border-sage-200/80 shadow p-6 sm:p-10">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 relative">
+        <div class="bg-white/90 rounded-3xl border border-sage-200/80 shadow-soft p-6 sm:p-10">
           <div class="flex flex-col md:flex-row items-center gap-8">
+            <!-- FOTO - GANTI LINK DI BAWAH INI -->
             <div class="flex flex-col items-center shrink-0">
-              <div class="w-40 h-40 sm:w-48 sm:h-48 rounded-full bg-sage-200 flex items-center justify-center text-5xl font-bold text-sage-700 overflow-hidden">O</div>
-              <p class="mt-3 text-sm text-stone-500">Tomohon, Sulawesi Utara</p>
+              <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400&q=80" alt="Foto Ovelina Supit" class="w-44 h-44 sm:w-52 sm:h-52 object-cover rounded-full border-4 border-white shadow-lg" />
+              <span class="mt-4 px-3 py-1 text-xs font-semibold bg-emerald-100 text-emerald-800 rounded-full">Mahasiswa • Tomohon</span>
             </div>
             <div class="text-center md:text-left">
-              <p class="text-sm font-semibold text-emerald-700 tracking-wide">HALO, SAYA</p>
-              <h1 class="text-3xl sm:text-4xl font-bold text-sage-900 mt-1">Ovelina Supit</h1>
-              <p class="mt-3 text-stone-600 leading-relaxed">Selamat datang di profil pribadi saya. Saya dari Tomohon, dataran tinggi yang sejuk dan hijau.</p>
-              <div class="mt-6 flex flex-wrap justify-center md:justify-start gap-3">
-                <a href="#tentang" class="px-4 py-2.5 rounded-xl bg-sage-700 text-white text-sm font-medium">Lihat Biodata</a>
-                <a href="#kontak" class="px-4 py-2.5 rounded-xl border border-sage-300 text-sm font-medium">Hubungi Saya</a>
+              <p class="text-sm font-semibold text-sage-600 tracking-widest">HALO, SAYA</p>
+              <h1 class="text-4xl sm:text-5xl font-bold text-sage-900 mt-2">Ovelina Supit</h1>
+              <p class="text-stone-600 mt-3 leading-relaxed">Mahasiswa yang suka belajar hal baru, suka bertemu orang baru, dan suka membuat sesuatu yang bermanfaat. Website ini adalah tempat saya memperkenalkan diri.</p>
+              <div class="flex flex-wrap justify-center md:justify-start gap-2 mt-5">
+                <span class="px-3 py-1.5 bg-sage-100 rounded-full text-sm">🌿 Tomohon, Sulawesi Utara</span>
+                <span class="px-3 py-1.5 bg-sage-100 rounded-full text-sm">✨ Suka Belajar</span>
+                <span class="px-3 py-1.5 bg-sage-100 rounded-full text-sm">💻 Suka Teknologi</span>
+              </div>
+              <div class="flex gap-3 justify-center md:justify-start mt-6">
+                <a href="#tentang" class="px-5 py-2.5 bg-sage-700 text-white rounded-xl text-sm font-semibold">Lihat Biodata</a>
+                <a href="#kontak" class="px-5 py-2.5 bg-white border border-sage-200 rounded-xl text-sm font-semibold">Hubungi Saya</a>
               </div>
             </div>
           </div>
@@ -62,34 +73,42 @@
       </div>
     </section>
 
-    <section id="tentang" class="max-w-5xl mx-auto px-4 sm:px-6 py-12">
-      <h2 class="text-2xl font-bold text-sage-900">Biodata</h2>
-      <div class="mt-4 bg-white rounded-3xl border border-sage-200 p-6 grid sm:grid-cols-2 gap-4 text-sm">
-        <div><p class="text-stone-500">Nama Lengkap</p><p class="font-semibold">Ovelina Supit</p></div>
-        <div><p class="text-stone-500">Kota</p><p class="font-semibold">Tomohon, Sulawesi Utara</p></div>
-        <div><p class="text-stone-500">Minat</p><p class="font-semibold">Desain, Musik, Fotografi</p></div>
-        <div><p class="text-stone-500">Motto</p><p class="font-semibold">Tumbuh pelan-pelan, tapi pasti.</p></div>
+    <!-- BIODATA -->
+    <section id="tentang" class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <h2 class="text-2xl font-bold text-sage-900">Biodata Saya</h2>
+      <p class="text-stone-500 mt-1 text-sm">Kenalan yuk, ini data singkat tentang saya.</p>
+      <div class="grid sm:grid-cols-2 gap-4 mt-6">
+        <div class="bg-white p-5 rounded-2xl border shadow-card"><p class="text-xs text-stone-400 font-semibold">NAMA LENGKAP</p><p class="font-semibold mt-1">Ovelina Supit</p></div>
+        <div class="bg-white p-5 rounded-2xl border shadow-card"><p class="text-xs text-stone-400 font-semibold">NIM</p><p class="font-semibold mt-1">Tulis NIM kamu di sini</p></div>
+        <div class="bg-white p-5 rounded-2xl border shadow-card"><p class="text-xs text-stone-400 font-semibold">ASAL</p><p class="font-semibold mt-1">Tomohon, Sulawesi Utara</p></div>
+        <div class="bg-white p-5 rounded-2xl border shadow-card"><p class="text-xs text-stone-400 font-semibold">HOBI</p><p class="font-semibold mt-1">Mendengarkan musik, jalan-jalan, dan belajar hal baru</p></div>
+      </div>
+      <div class="bg-white p-6 rounded-2xl border mt-4">
+        <h3 class="font-bold">Tentang Saya</h3>
+        <p class="text-stone-600 mt-2 leading-relaxed text-sm sm:text-base">Halo! Saya Ovelina Supit. Saya anak yang senang belajar dan senang membantu teman. Saya percaya kalau kita mau berusaha dan tidak mudah menyerah, kita pasti bisa mencapai cita-cita kita. Terima kasih sudah mampir ke website saya!</p>
       </div>
     </section>
 
-    <section id="sorotan" class="max-w-5xl mx-auto px-4 sm:px-6 pb-12">
+    <!-- SOROTAN -->
+    <section id="sorotan" class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
       <h2 class="text-2xl font-bold text-sage-900">Sorotan</h2>
-      <div class="mt-4 grid sm:grid-cols-3 gap-4">
-        <div class="bg-white rounded-3xl border p-5"><h3 class="font-semibold">🌿 Tentang Saya</h3><p class="text-sm text-stone-600 mt-1">Suka hal-hal sederhana, tenang, dan estetik.</p></div>
-        <div class="bg-white rounded-3xl border p-5"><h3 class="font-semibold">✨ Karya</h3><p class="text-sm text-stone-600 mt-1">Kumpulan karya & proyek pribadi saya.</p></div>
-        <div class="bg-white rounded-3xl border p-5"><h3 class="font-semibold">📸 Momen</h3><p class="text-sm text-stone-600 mt-1">Cerita & momen dari Tomohon.</p></div>
+      <div class="grid sm:grid-cols-3 gap-4 mt-6">
+        <div class="bg-white p-5 rounded-2xl border"><p class="text-2xl">📚</p><h3 class="font-bold mt-2">Suka Belajar</h3><p class="text-sm text-stone-500 mt-1">Selalu penasaran dan mau mencoba hal baru.</p></div>
+        <div class="bg-white p-5 rounded-2xl border"><p class="text-2xl">🤝</p><h3 class="font-bold mt-2">Suka Berteman</h3><p class="text-sm text-stone-500 mt-1">Senang bekerja sama dan membantu teman.</p></div>
+        <div class="bg-white p-5 rounded-2xl border"><p class="text-2xl">🌱</p><h3 class="font-bold mt-2">Mau Bertumbuh</h3><p class="text-sm text-stone-500 mt-1">Mau jadi pribadi yang lebih baik setiap hari.</p></div>
       </div>
     </section>
 
-    <section id="kontak" class="max-w-5xl mx-auto px-4 sm:px-6 pb-16">
-      <div class="bg-sage-800 text-white rounded-3xl p-6 sm:p-8 text-center">
-        <h2 class="text-2xl font-bold">Mari Terhubung</h2>
-        <p class="text-sage-100 mt-2 text-sm">Hubungi saya lewat Instagram atau email.</p>
-        <a href="https://instagram.com/ovelinasupit062" class="inline-block mt-4 px-5 py-2.5 bg-white text-sage-900 rounded-xl text-sm font-semibold">Instagram Saya</a>
+    <!-- KONTAK -->
+    <section id="kontak" class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+      <div class="bg-sage-800 text-white rounded-3xl p-8 text-center">
+        <h2 class="text-2xl font-bold">Yuk Kenalan!</h2>
+        <p class="text-sage-200 mt-2 text-sm">Jangan ragu untuk menyapa saya.</p>
+        <p class="mt-4 font-semibold">Ovelina Supit • Tomohon</p>
       </div>
     </section>
   </main>
 
-  <footer class="border-t py-6 text-center text-sm text-stone-500">© 2026 Ovelina Supit • Tomohon</footer>
+  <footer class="border-t py-6 text-center text-xs text-stone-400">© 2026 Ovelina Supit — Website Profil Pribadi</footer>
 </body>
 </html>
